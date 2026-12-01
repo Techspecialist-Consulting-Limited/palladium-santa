@@ -6,19 +6,57 @@
 <title>Palladium | Season's Greetings</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;overflow-x:hidden;font-family:Arial,Helvetica,sans-serif;color:#fff;background:radial-gradient(circle at top,#176b55 0,#0b3b30 38%,#041713 100%)}
-.sky{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,#f6d778 1px,transparent 1.5px),radial-gradient(circle,#fff 1px,transparent 1.5px);background-size:95px 95px,135px 135px;background-position:0 0,40px 30px;opacity:.45}.wrap{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 15px;text-align:center}.brand{color:#f5db7d;text-transform:uppercase;letter-spacing:.32em;font-size:13px;border:1px solid rgba(245,219,125,.35);padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.06)}h1{font:600 clamp(38px,7vw,68px) Georgia,serif;margin:18px 0 6px}.intro{color:#d9eee7;margin:0 0 24px}.stage{--env-h:350px;--lift:calc(var(--env-h)*.36);position:relative;width:min(700px,96vw);min-height:calc(var(--env-h)*1.62);display:flex;flex-direction:column;justify-content:flex-end;perspective:1300px}.envelope{position:absolute;left:3%;bottom:0;width:94%;height:var(--env-h);padding:0;border:0;border-radius:26px;background:linear-gradient(145deg,#176d54,#082a22);box-shadow:0 35px 90px rgba(0,0,0,.5);cursor:pointer;color:#fff;overflow:visible}.envelope:focus-visible,.replay:focus-visible{outline:3px solid #f5d878;outline-offset:3px}.card:focus{outline:0}.pocket{position:absolute;inset:0;border-radius:26px;background:#082f27;clip-path:polygon(0 35%,50% 76%,100% 35%,100% 100%,0 100%);z-index:4}.flap{position:absolute;inset:0 0 auto 0;height:62%;background:#1c765d;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:6;transition:transform .85s ease}.seal{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);width:min(82px,calc(var(--env-h)*.24));height:min(82px,calc(var(--env-h)*.24));border-radius:50%;display:grid;place-items:center;background:#e5c55e;color:#073c30;border:2px solid #fff0ae;font-size:min(34px,calc(var(--env-h)*.1));box-shadow:0 0 28px rgba(245,215,120,.45)}.cta{position:absolute;z-index:8;left:0;right:0;top:68%;font-size:24px;font-weight:700}.hint{display:block;font-size:14px;font-weight:400;color:#d4eee7;margin-top:7px}.card{position:relative;flex:none;z-index:3;font-size:13.333px;margin:0 7% var(--lift);padding:34px 42px;border-radius:28px;background:#fffdf7;color:#596269;border:1px solid #e4c465;box-shadow:0 25px 70px rgba(0,0,0,.36);transform:translateY(calc(var(--env-h)*.35)) scale(.86);opacity:0;visibility:hidden;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .7s,visibility 0s .7s;overflow:hidden}.card:before{content:"";position:absolute;top:0;left:0;right:0;height:8px;border-radius:28px 28px 0 0;background:linear-gradient(90deg,#07503c,#e3bf55,#07503c)}.icon{width:58px;height:58px;border-radius:50%;margin:0 auto;background:#074c3b;color:#f1d06d;display:grid;place-items:center;font-size:25px}.eyebrow{margin-top:18px;color:#087057;font-weight:700;letter-spacing:.2em;font-size:12px}.card h2{font:600 clamp(28px,4vw,40px) Georgia,serif;color:#073c30;margin:12px 0 18px}.card p{line-height:1.7;margin:11px 0}.closing{border-top:1px solid #ddd;margin-top:20px;padding-top:18px;color:#07503e;font-weight:700}.open .flap{transform:rotateX(-175deg);z-index:1}.open .seal,.open .cta{opacity:0;transition:opacity .25s}.open .card{z-index:5;transform:none;opacity:1;visibility:visible;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .7s}.open .envelope{cursor:default}.replay{visibility:hidden;margin-top:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;border-radius:99px;padding:11px 20px;font-weight:700;cursor:pointer}.open~.replay{visibility:visible}.footer{font-size:12px;color:rgba(225,246,238,.5);margin-top:12px}@media(max-width:600px){.stage{--env-h:290px}.card{margin-left:5%;margin-right:5%;padding:28px 22px}.eyebrow{white-space:nowrap;letter-spacing:.12em}.cta{font-size:20px}}
-/* Short screens: no space is held for the card until it is opened */
-@media(max-height:739px){.wrap{justify-content:flex-start;padding-top:18px;padding-bottom:18px}.stage{--env-h:clamp(180px,calc(100svh - 160px),290px)}.stage:not(.open){min-height:var(--env-h)}.stage:not(.open) .card{position:absolute;left:0;right:0;bottom:var(--lift);max-height:calc(100% - var(--lift))}}
-@media(max-height:500px){.wrap{padding-top:10px}.brand{padding:6px 14px}h1{font-size:34px;margin:8px 0 2px}.intro{margin-bottom:10px}.cta{font-size:20px}}
+.sky{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,#f6d778 1px,transparent 1.5px),radial-gradient(circle,#fff 1px,transparent 1.5px);background-size:95px 95px,135px 135px;background-position:0 0,40px 30px;opacity:.45}
+
+/* Header, envelope and card are centred together in whatever screen is available */
+.wrap{--peek:clamp(16px,7vh,64px);position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 15px;text-align:center}
+.head{display:flex;flex-direction:column;align-items:center}
+.brand{color:#f5db7d;text-transform:uppercase;letter-spacing:.32em;font-size:13px;border:1px solid rgba(245,219,125,.35);padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.06)}
+h1{font:600 clamp(30px,min(8.6vw,9vh),68px)/1.15 Georgia,serif;margin:clamp(8px,2.2vh,18px) 0 6px}
+.intro{color:#d9eee7;margin:0 0 clamp(12px,3vh,24px)}
+
+/* The envelope shrinks to fit the screen height, so it never needs scrolling to reach */
+.stage{--env-h:clamp(150px,min(calc(100vh - 300px),92vw),350px);--env-h:clamp(150px,min(calc(100svh - 300px),92vw),350px);position:relative;width:min(700px,96vw);height:var(--env-h);perspective:1300px}
+.envelope{position:absolute;left:3%;bottom:0;width:94%;height:var(--env-h);padding:0;border:0;border-radius:26px;background:linear-gradient(145deg,#176d54,#082a22);box-shadow:0 35px 90px rgba(0,0,0,.5);cursor:pointer;color:#fff;overflow:visible;transform-origin:bottom}
+.envelope:focus-visible,.replay:focus-visible{outline:3px solid #f5d878;outline-offset:3px}.card:focus{outline:0}
+.pocket{position:absolute;inset:0;border-radius:26px;background:#082f27;clip-path:polygon(0 35%,50% 76%,100% 35%,100% 100%,0 100%);z-index:4}
+.flap{position:absolute;inset:0 0 auto 0;height:62%;background:#1c765d;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:6;transition:transform .85s ease}
+.seal{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);width:min(82px,calc(var(--env-h)*.24));height:min(82px,calc(var(--env-h)*.24));border-radius:50%;display:grid;place-items:center;background:#e5c55e;color:#073c30;border:2px solid #fff0ae;font-size:min(34px,calc(var(--env-h)*.1));box-shadow:0 0 28px rgba(245,215,120,.45)}
+.cta{position:absolute;z-index:8;left:0;right:0;top:67%;font-size:24px;font-weight:700}.hint{display:block;font-size:14px;font-weight:400;color:#d4eee7;margin-top:7px}
+
+.card{position:absolute;left:7%;right:7%;bottom:0;max-height:100%;overflow:hidden;visibility:hidden;opacity:0;font-size:13.333px;padding:clamp(14px,4vh,34px) clamp(20px,6vw,42px);border-radius:28px;background:#fffdf7;color:#596269;border:1px solid #e4c465;box-shadow:0 25px 70px rgba(0,0,0,.36)}
+.card:before{content:"";position:absolute;top:0;left:0;right:0;height:8px;border-radius:28px 28px 0 0;background:linear-gradient(90deg,#07503c,#e3bf55,#07503c)}
+.eyebrow{margin-top:clamp(4px,2vh,18px);color:#087057;font-weight:700;letter-spacing:.2em;font-size:12px}
+.card p{line-height:1.65;margin:clamp(5px,1.4vh,11px) 0}
+.closing{border-top:1px solid #ddd;margin-top:clamp(10px,2.4vh,20px);padding-top:clamp(10px,2.2vh,18px);color:#07503e;font-weight:700}
+.replay{display:none;margin-top:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;border-radius:99px;padding:11px 20px;font-weight:700;cursor:pointer}
+.footer{position:absolute;left:0;right:0;bottom:12px;font-size:12px;color:rgba(225,246,238,.5)}
+
+/* Opened */
+.open .stage{height:auto;display:flex;flex-direction:column}
+.open .envelope{height:min(var(--env-h),var(--open-h,var(--env-h)));cursor:default}
+.open .flap{transform:rotateX(-175deg);z-index:1}.open .seal,.open .cta{opacity:0;transition:opacity .25s}
+.open .card{position:relative;left:auto;right:auto;max-height:none;margin:0 7% var(--peek);z-index:5;visibility:visible;opacity:1}
+.open .replay{display:inline-block}
+/* Added by the script only when the opened card would not otherwise fit on screen */
+.compact{padding-top:12px;padding-bottom:12px}.compact .brand,.compact .intro,.compact .footer{display:none}.compact h1{font-size:clamp(24px,5vh,34px);margin:0 0 10px}
+.solo .head{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media(max-width:600px){.stage{--env-h:clamp(150px,min(calc(100vh - 300px),80vw),290px);--env-h:clamp(150px,min(calc(100svh - 300px),80vw),290px)}.open .card{margin-left:5%;margin-right:5%}.card{left:5%;right:5%}.eyebrow{white-space:nowrap;letter-spacing:.12em}.cta{font-size:20px}}
+/* Landscape phones */
+@media(max-height:500px){.wrap{--peek:14px;padding-top:10px;padding-bottom:10px}.brand{padding:6px 14px}h1{font-size:30px;margin:6px 0 2px}.intro{margin-bottom:10px}.stage{--env-h:clamp(140px,calc(100vh - 175px),290px);--env-h:clamp(140px,calc(100svh - 175px),290px)}.cta{font-size:20px}.hint{margin-top:4px}.footer{display:none}.open .card{margin-left:2%;margin-right:2%}.card p{line-height:1.45}.closing br:nth-of-type(2){display:none}.open .replay{margin-top:8px;padding:8px 18px}}
+@media(max-height:340px){.wrap{--peek:8px;padding-top:6px;padding-bottom:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="sky"></div>
-<main class="wrap">
-  <div class="brand">✦ Palladium ✦</div>
-  <h1>Season's Greetings</h1>
-  <p class="intro">A special festive message for our people</p>
+<main class="wrap" id="wrap">
+  <header class="head" id="head">
+    <div class="brand">✦ Palladium ✦</div>
+    <h1>Season's Greetings</h1>
+    <p class="intro">A special festive message for our people</p>
+  </header>
   <section class="stage" id="stage">
     <button class="envelope" id="envelope" aria-label="Click to reveal your Season's Greetings">
       <div class="flap"></div>
@@ -32,23 +70,61 @@
   <div class="footer">Interactive Season's Greetings • Palladium</div>
 </main>
 <script>
-const stage=document.getElementById('stage');
-const envelope=document.getElementById('envelope');
-const replay=document.getElementById('replay');
-const card=document.getElementById('card');
+const $=id=>document.getElementById(id);
+const wrap=$('wrap'),head=$('head'),stage=$('stage'),envelope=$('envelope'),card=$('card'),replay=$('replay');
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease='cubic-bezier(.2,.8,.2,1)';
+const box=el=>el.getBoundingClientRect();
+const isOpen=()=>wrap.classList.contains('open');
+
+// Make the opened card fit one screen: shrink the header first, then hide it.
+function fit(){
+  wrap.classList.remove('compact','solo');
+  for(const step of ['','compact','solo']){
+    if(step)wrap.classList.add(step);
+    if(wrap.offsetHeight<=innerHeight+1)break;
+  }
+  // Keep the raised flap inside the space the card occupies.
+  stage.style.setProperty('--open-h',stage.offsetHeight/1.62+'px');
+}
+
+// Change layout, then glide the header and envelope from where they were.
+function rearrange(change){
+  const headWas=box(head),envWas=box(envelope);
+  change();
+  scrollTo(0,0);
+  if(calm())return envWas;
+  const headNow=box(head),envNow=box(envelope),timing={duration:700,easing:ease};
+  if(!wrap.classList.contains('solo'))head.animate([{transform:`translateY(${headWas.top-headNow.top}px)`},{transform:'none'}],timing);
+  envelope.animate([{transform:`translateY(${envWas.bottom-envNow.bottom}px) scaleY(${envWas.height/envNow.height})`},{transform:'none'}],timing);
+  return envWas;
+}
+
 envelope.addEventListener('click',()=>{
-  stage.classList.add('open');
+  if(isOpen())return;
+  const from=rearrange(()=>{wrap.classList.add('open');fit();});
   envelope.disabled=true;
   card.focus({preventScroll:true});
-  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tall=stage.offsetHeight>innerHeight;
-  stage.scrollIntoView({behavior:calm?'auto':'smooth',block:tall?'start':'nearest'});
+  if(calm())return;
+  const to=box(card),rise=from.top+from.height/2-(to.top+to.height/2);
+  card.animate([{transform:`translateY(${rise}px) scale(.86)`,opacity:0},{transform:'none',opacity:1}],{duration:850,delay:150,easing:ease,fill:'backwards'});
+  replay.animate([{opacity:0},{opacity:1}],{duration:400,delay:700,fill:'backwards'});
 });
+
 replay.addEventListener('click',()=>{
-  stage.classList.remove('open');
-  envelope.disabled=false;
-  envelope.focus();
+  const close=()=>{
+    rearrange(()=>{wrap.classList.remove('open','compact','solo');stage.style.removeProperty('--open-h');});
+    envelope.disabled=false;
+    replay.disabled=false;
+    envelope.focus({preventScroll:true});
+  };
+  if(calm())return close();
+  replay.disabled=true;
+  const leaving=card.animate([{transform:'none',opacity:1},{transform:'translateY(40px) scale(.92)',opacity:0}],{duration:250,easing:'ease-in',fill:'forwards'});
+  leaving.onfinish=()=>{close();leaving.cancel();};
 });
+
+addEventListener('resize',()=>{if(isOpen()&&!(window.visualViewport?.scale>1.01))fit();});
 </script>
 </body>
 </html>
